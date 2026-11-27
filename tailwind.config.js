@@ -46,6 +46,15 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        neon: "hsl(var(--neon) / <alpha-value>)",
+        safe: "hsl(var(--safe) / <alpha-value>)",
+        warn: "hsl(var(--warn) / <alpha-value>)",
+        danger: "hsl(var(--danger) / <alpha-value>)",
+        castle: {
+          DEFAULT: "hsl(var(--castle) / <alpha-value>)",
+          light: "hsl(var(--castle-light) / <alpha-value>)",
+          dark: "hsl(var(--castle-dark) / <alpha-value>)",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -61,6 +70,14 @@ export default {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      fontFamily: {
+        display: ["Cinzel", "serif"],
+        body: ["Manrope", "sans-serif"],
+        mono: ["JetBrains Mono", "monospace"],
+      },
+      boxShadow: {
+        neon: "0 0 28px -6px hsl(var(--neon) / 0.65)",
       },
       keyframes: {
         "accordion-down": {
