@@ -1,4 +1,4 @@
-import { Link2 } from 'lucide-react';
+import { ExternalLink, Link2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/hooks/use-toast';
 import { TONE_META, shortAddr, toneFor, type GuardianCheck } from '@/lib/guardian';
@@ -118,6 +118,45 @@ const ResultCard = ({ check, cached, saved }: ResultCardProps) => {
                                 <Fact label={`Total supply (${chain.program})`} value={chain.supplyUi} />
                             </div>
                         </div>
+
+                        {chain.topHolders && chain.topHolders.length > 0 && (
+                            <div className="mt-5">
+                                <h4 className="text-sm font-semibold">Top 10 holders</h4>
+                                <ol className="mt-2 divide-y divide-border overflow-hidden rounded-xl border border-border bg-background/40">
+                                    {chain.topHolders.slice(0, 10).map((h, i) => (
+                                        <li key={h.address} className="relative flex items-center gap-3 px-4 py-2.5 text-sm">
+                                            <span
+                                                className="absolute inset-y-0 left-0 bg-neon/10"
+                                                style={{ width: `${Math.min(h.pct, 100)}%` }}
+                                                aria-hidden
+                                            />
+                                            <span className="relative w-5 shrink-0 font-mono text-xs text-muted-foreground">
+                                                {i + 1}
+                                            </span>
+                                            <a
+                                                href={`https://solscan.io/account/${h.address}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                title={h.address}
+                                                className="relative flex min-w-0 flex-1 items-center gap-1.5 font-mono text-xs transition-colors hover:text-neon"
+                                            >
+                                                <span className="truncate sm:hidden">{shortAddr(h.address, 5)}</span>
+                                                <span className="hidden truncate sm:inline">{h.address}</span>
+                                                <ExternalLink className="h-3 w-3 shrink-0" />
+                                            </a>
+                                            <span
+                                                className={cn(
+                                                    'relative shrink-0 font-mono text-xs font-semibold tabular-nums',
+                                                    h.pct >= 20 && 'text-danger',
+                                                )}
+                                            >
+                                                {h.pct.toFixed(2)}%
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </div>
+                        )}
                     </div>
                 )}
 
